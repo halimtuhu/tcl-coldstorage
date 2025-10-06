@@ -13,6 +13,7 @@ Sistem manajemen gudang berbasis Next.js 14 dengan Clean Modular Architecture ya
 ## 📐 Architecture
 
 Proyek ini menggunakan **Clean Modular Architecture** dengan prinsip:
+
 - ✅ **High Cohesion**: Setiap modul fokus pada satu tanggung jawab
 - ✅ **Low Coupling**: Dependency injection & interface-based
 - ✅ **Mudah Migrasi**: Siap dipindahkan ke NestJS
@@ -48,6 +49,7 @@ npm run db:migrate
 ```
 
 Seeder akan otomatis membuat admin user:
+
 - **Email**: `admin@wms.local`
 - **Password**: `123456`
 
@@ -86,24 +88,27 @@ npm run db:generate  # Generate Prisma Client
 
 ## 🔑 User Roles
 
-| Role    | Permissions |
-|---------|-------------|
+| Role    | Permissions                                  |
+| ------- | -------------------------------------------- |
 | ADMIN   | Manage warehouses, users, and all operations |
-| MANAGER | Receiving, put-away, take stock operations |
-| VIEWER  | View stock only (read-only) |
+| MANAGER | Receiving, put-away, take stock operations   |
+| VIEWER  | View stock only (read-only)                  |
 
 ## 🎯 Main Features
 
 1. **Authentication & Authorization**
+
    - Login/Register with NextAuth.js
    - JWT-based session
    - Role-based access control
 
 2. **Warehouse Management** (Admin)
+
    - Create/Edit/Delete warehouses
    - Manage users
 
 3. **Stock Operations** (Manager)
+
    - **Receiving**: Add new products
    - **Auto-Planning**: Sistem otomatis pilih lokasi kosong
    - **Put-Away**: Assign lokasi ke produk
@@ -117,20 +122,24 @@ npm run db:generate  # Generate Prisma Client
 ## 🧩 Architecture Details
 
 ### Domain Layer
+
 - `entities/`: Product, Warehouse, User entities
 - `value-objects/`: Location value object
 
 ### Use Cases (Pure Functions)
+
 - `autoPlanning.usecase.ts`: Auto-assign lokasi kosong
 - `putaway.usecase.ts`: Validasi put-away
 - `stockManagement.usecase.ts`: FIFO, expired check, stock calculations
 
 ### Services
+
 - `auth.service.ts`: Login, register
 - `warehouse.service.ts`: CRUD warehouses
 - `product.service.ts`: CRUD products + business logic
 
 ### Server Actions
+
 - `auth.actions.ts`
 - `warehouse.actions.ts`
 - `product.actions.ts`
@@ -164,10 +173,12 @@ create(@Body() dto: CreateWarehouseInput) {
 ## 📝 Business Rules
 
 1. **Auto-Planning**
+
    - Sistem otomatis pilih lokasi kosong (A1-A3, B1-B3, C1-C3)
    - FIFO location assignment
 
 2. **Put-Away**
+
    - Hanya produk tanpa lokasi bisa di-putaway
    - Validasi lokasi tidak boleh duplikat
 
@@ -184,16 +195,10 @@ create(@Body() dto: CreateWarehouseInput) {
 npm run test
 ```
 
-## 🐳 Docker (Optional)
-
-```bash
-docker build -t wms .
-docker run -p 3000:3000 wms
-```
-
 ## 📖 Documentation
 
 Untuk detail development rules dan guidelines, lihat:
+
 - [Development Rules](docs/development-rules.md)
 
 ## 🤝 Contributing
