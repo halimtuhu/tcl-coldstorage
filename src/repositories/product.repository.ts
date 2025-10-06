@@ -34,12 +34,12 @@ export class ProductRepository implements IProductRepository {
     const products = await prisma.product.findMany({
       where: {
         warehouseId,
-        location: { not: null },
+        locationId: { not: null },
       },
-      select: { location: true },
+      select: { locationId: true },
     });
 
-    return products.map((p) => p.location).filter((loc): loc is string => loc !== null);
+    return products.map((p) => p.locationId).filter((loc): loc is string => loc !== null);
   }
 
   async update(id: string, input: UpdateProductInput): Promise<ProductEntity> {

@@ -3,10 +3,10 @@ import { ProductEntity } from "@/domain/entities/product.entity";
 /**
  * Validasi apakah produk bisa di-putaway
  * @param product - Product entity
- * @returns true jika produk belum punya lokasi (location === null)
+ * @returns true jika produk belum punya lokasi (locationId === null)
  */
 export function canPutaway(product: ProductEntity): boolean {
-  return product.location === null;
+  return product.locationId === null;
 }
 
 /**

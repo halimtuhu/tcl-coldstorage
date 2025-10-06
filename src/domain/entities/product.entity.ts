@@ -3,7 +3,7 @@ export interface ProductEntity {
   warehouseId: string;
   name: string;
   quantity: number;
-  location: string | null;
+  locationId: string | null;
   expiredDate: Date | null;
   createdAt: Date;
   updatedAt: Date;
@@ -19,6 +19,6 @@ export interface CreateProductInput {
 export interface UpdateProductInput {
   name?: string;
   quantity?: number;
-  location?: string | null;
+  locationId?: string | null;
   expiredDate?: Date | null;
 }

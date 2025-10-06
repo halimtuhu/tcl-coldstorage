@@ -281,7 +281,7 @@ export default function ReceivingPage() {
                         : "—"}
                     </td>
                     <td className="px-4 py-3 text-sm text-gray-500">
-                      {p.location ?? "—"}
+                      {p.locationId ?? "—"}
                     </td>
                   </tr>
                 ))

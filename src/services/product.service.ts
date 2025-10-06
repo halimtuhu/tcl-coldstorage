@@ -84,7 +84,7 @@ export class ProductService {
     }
   }
 
-  async putaway(productId: string, location: string): Promise<ServiceResult> {
+  async putaway(productId: string, locationId: string): Promise<ServiceResult> {
     try {
       const product = await this.productRepo.findById(productId);
 
@@ -97,13 +97,13 @@ export class ProductService {
       }
 
       const occupiedLocations = await this.productRepo.findOccupiedLocations(product.warehouseId);
-      const validationError = validatePutawayLocation(location, occupiedLocations);
+      const validationError = validatePutawayLocation(locationId, occupiedLocations);
 
       if (validationError) {
         return { success: false, message: validationError };
       }
 
-      const updated = await this.productRepo.update(productId, { location });
+      const updated = await this.productRepo.update(productId, { locationId });
 
       return {
         success: true,

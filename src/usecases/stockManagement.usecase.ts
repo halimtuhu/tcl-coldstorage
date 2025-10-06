@@ -24,7 +24,7 @@ export function canTakeStock(product: ProductEntity): string | null {
     return "Produk sudah expired";
   }
 
-  if (!product.location) {
+  if (!product.locationId) {
     return "Produk belum di-putaway";
   }
 
