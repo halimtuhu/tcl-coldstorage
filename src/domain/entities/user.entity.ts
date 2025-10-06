@@ -1,17 +1,6 @@
-export enum Role {
-  ADMIN = "ADMIN",
-  MANAGER = "MANAGER",
-  VIEWER = "VIEWER",
-}
+import { Role, User } from "@prisma/client";
 
-export interface UserEntity {
-  id: string;
-  email: string;
-  password: string;
-  role: Role;
-  createdAt: Date;
-  updatedAt: Date;
-}
+export type UserEntity = User;
 
 export interface CreateUserInput {
   email: string;
@@ -24,3 +13,5 @@ export interface UpdateUserInput {
   password?: string;
   role?: Role;
 }
+
+export { Role };

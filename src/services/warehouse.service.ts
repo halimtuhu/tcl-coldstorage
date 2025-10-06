@@ -1,7 +1,7 @@
 import { warehouseRepository, IWarehouseRepository } from "@/repositories/warehouse.repository";
 import { CreateWarehouseInput, UpdateWarehouseInput } from "@/domain/entities/warehouse.entity";
 
-export interface ServiceResult<T = any> {
+export interface ServiceResult<T = unknown> {
   success: boolean;
   message: string;
   data?: T;
