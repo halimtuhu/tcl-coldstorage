@@ -5,6 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ### Development
+
 ```bash
 npm run dev          # Start Next.js development server (http://localhost:3000)
 npm run build        # Build for production
@@ -13,6 +14,7 @@ npm run lint         # Run ESLint
 ```
 
 ### Database
+
 ```bash
 npm run db:migrate   # Run Prisma migrations (includes auto seed)
 npm run db:seed      # Run seed manually
@@ -21,6 +23,7 @@ npm run db:generate  # Generate Prisma Client
 ```
 
 ### Default Admin Credentials
+
 - Email: `admin@wms.local`
 - Password: `123456`
 
@@ -41,6 +44,7 @@ domain/ → usecases/ → repositories/ → services/ → actions/ → app/
 ```
 
 **Data Flow:**
+
 - **Domain Layer** (`domain/`): Entities, value objects, interfaces - no dependencies
 - **Use Cases** (`usecases/`): Pure functions for business logic (auto-planning, FIFO, stock validation)
 - **Repositories** (`repositories/`): Database access via Prisma - interface-based
@@ -71,9 +75,11 @@ domain/ → usecases/ → repositories/ → services/ → actions/ → app/
 ### Business Logic Highlights
 
 1. **Auto-Planning** (`usecases/autoPlanning.usecase.ts`):
+
    - Automatically assigns empty warehouse locations (A1-A3, B1-B3, C1-C3)
 
 2. **Put-Away** (`usecases/putaway.usecase.ts`):
+
    - Only products without location can be put-away
    - Validates location isn't already occupied
 
@@ -110,6 +116,7 @@ The architecture is already aligned:
 - **Middleware** → NestJS Guards (`@UseGuards()`)
 
 Example migration:
+
 ```ts
 // Next.js Server Action
 export async function createWarehouse(input: CreateWarehouseInput) {
@@ -135,6 +142,7 @@ create(@Body() dto: CreateWarehouseInput) {
 ## Path Aliases
 
 Use `@/` for imports from `src/`:
+
 ```ts
 import { productService } from "@/services/product.service";
 ```
@@ -142,6 +150,7 @@ import { productService } from "@/services/product.service";
 ## Environment Variables
 
 Required in `.env`:
+
 ```env
 DATABASE_URL="file:./dev.db"
 NEXTAUTH_SECRET="your-secret-key"
