@@ -17,7 +17,7 @@ export default function WarehouseListPage() {
     setLoading(true);
     const res = await getAllWarehouses();
     if (res.success && res.data) {
-      setData(res.data);
+      setData(res.data as WarehouseEntity[]);
     } else {
       setMessage(res.message);
     }

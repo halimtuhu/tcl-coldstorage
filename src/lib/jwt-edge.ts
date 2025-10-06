@@ -15,7 +15,11 @@ export async function verifyTokenEdge(
 ): Promise<JWTPayload | null> {
   try {
     const { payload } = await jwtVerify(token, JWT_SECRET);
-    return payload as JWTPayload;
+    return {
+      userId: payload.userId as string,
+      email: payload.email as string,
+      role: payload.role as string,
+    };
   } catch (error) {
     console.error("[JWT Edge] Verification failed:", error);
     return null;

@@ -2,12 +2,10 @@
 
 import { useState } from "react";
 import { loginAction } from "@/actions/auth.actions";
-import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
-  const router = useRouter();
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
