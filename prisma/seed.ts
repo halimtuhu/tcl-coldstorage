@@ -4,7 +4,7 @@ import bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
-  // Create admin user
+  // Create default users with same password
   const hashedPassword = await bcrypt.hash('123456', 10);
 
   const admin = await prisma.user.upsert({
@@ -17,7 +17,27 @@ async function main() {
     },
   });
 
-  console.log('✅ Admin user created:', admin);
+  const manager = await prisma.user.upsert({
+    where: { email: 'manager@wms.local' },
+    update: {},
+    create: {
+      email: 'manager@wms.local',
+      password: hashedPassword,
+      role: 'MANAGER',
+    },
+  });
+
+  const viewer = await prisma.user.upsert({
+    where: { email: 'viewer@wms.local' },
+    update: {},
+    create: {
+      email: 'viewer@wms.local',
+      password: hashedPassword,
+      role: 'VIEWER',
+    },
+  });
+
+  console.log('✅ Users created:', { admin, manager, viewer });
 
   // Create sample warehouse (optional)
   const warehouse = await prisma.warehouse.upsert({

@@ -270,8 +270,8 @@ npx prisma db seed
 
 | #   | Kriteria                                                                 | Status |
 | --- | ------------------------------------------------------------------------ | ------ |
-| 1   | User dapat login dan diarahkan ke dashboard sesuai role                  | ☐      |
-| 2   | Token JWT disimpan & diverifikasi via middleware                         | ☐      |
-| 3   | Akses halaman dibatasi sesuai role                                       | ☐      |
-| 4   | Terdapat user default [admin@wms.local](mailto:admin@wms.local) / 123456 | ☐      |
-| 5   | Struktur modular & clean (repository, service, action)                   | ☐      |
+| 1   | User dapat login dan diarahkan ke dashboard sesuai role                  | ✅      |
+| 2   | Token JWT disimpan & diverifikasi via middleware                         | ✅      |
+| 3   | Akses halaman dibatasi sesuai role                                       | ✅      |
+| 4   | Terdapat user default [admin@wms.local](mailto:admin@wms.local) / 123456 | ✅      |
+| 5   | Struktur modular & clean (repository, service, action)                   | ✅      |
