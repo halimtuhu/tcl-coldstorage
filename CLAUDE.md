@@ -157,3 +157,56 @@ NEXTAUTH_SECRET="your-secret-key"
 NEXTAUTH_URL="http://localhost:3000"
 JWT_SECRET="your-jwt-secret"
 ```
+
+## UI Design Guidelines
+
+**IMPORTANT**: Always use **Light Theme** for all UI components.
+
+### Light Theme Standards
+
+When creating or updating UI components, always apply these light theme patterns:
+
+1. **Containers & Cards**:
+   - Background: `bg-white`
+   - Shadow: `shadow-sm`
+   - Border: `border border-gray-200`
+   - Rounded: `rounded-lg` or `rounded-md`
+
+2. **Typography**:
+   - Primary text: `text-gray-900`
+   - Secondary text: `text-gray-700`
+   - Muted text: `text-gray-500`
+   - Labels: `text-sm font-medium text-gray-700`
+
+3. **Tables**:
+   - Container: `bg-white rounded-lg shadow-sm border border-gray-200`
+   - Header: `bg-gray-50`
+   - Dividers: `divide-y divide-gray-200`
+   - Hover: `hover:bg-gray-50 transition-colors`
+
+4. **Forms**:
+   - Input: `border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent`
+   - Label: `text-sm font-medium text-gray-700 mb-2`
+   - Spacing: Use `space-y-6` for form fields
+
+5. **Buttons**:
+   - Primary: `bg-blue-600 text-white hover:bg-blue-700`
+   - Secondary: `bg-white border border-gray-300 text-gray-700 hover:bg-gray-50`
+   - Danger: `text-red-600 hover:text-red-800`
+   - Always add: `transition-colors`
+
+6. **Alerts/Messages**:
+   - Success: `bg-green-50 border border-green-200 text-green-700`
+   - Error: `bg-red-50 border border-red-200 text-red-700`
+   - Info: `bg-blue-50 border border-blue-200 text-blue-700`
+   - Rounded: `rounded-md`
+
+7. **Navigation**:
+   - Active state: `bg-blue-50 text-blue-700`
+   - Inactive: `text-gray-700 hover:bg-gray-100`
+   - Always smooth transitions: `transition-colors`
+
+8. **Layout**:
+   - Main background: `bg-gray-50`
+   - Content padding: `p-6` or `p-8`
+   - Max width for forms: `max-w-2xl` or `max-w-md`
