@@ -1,7 +1,8 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 export default function DashboardLayout({
   children,
@@ -9,6 +10,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const router = useRouter();
+  const pathname = usePathname();
   const [user, setUser] = useState<{ email: string; role: string } | null>(null);
 
   useEffect(() => {
@@ -45,34 +47,107 @@ export default function DashboardLayout({
     );
   }
 
+  // Navigation items based on role
+  const navItems = [
+    {
+      label: "Dashboard",
+      href: `/dashboard/${user.role.toLowerCase()}`,
+      roles: ["ADMIN", "MANAGER", "VIEWER"]
+    },
+    {
+      label: "Warehouses",
+      href: "/dashboard/admin/warehouses",
+      roles: ["ADMIN", "MANAGER"]
+    },
+    {
+      label: "Products",
+      href: "/dashboard/admin/products",
+      roles: ["ADMIN", "MANAGER", "VIEWER"]
+    },
+    {
+      label: "Receiving",
+      href: "/dashboard/admin/receiving",
+      roles: ["ADMIN", "MANAGER"]
+    },
+    {
+      label: "Put-Away",
+      href: "/dashboard/admin/putaway",
+      roles: ["ADMIN", "MANAGER"]
+    },
+    {
+      label: "Stock Taking",
+      href: "/dashboard/admin/stock-taking",
+      roles: ["ADMIN", "MANAGER", "VIEWER"]
+    },
+  ].filter(item => item.roles.includes(user.role));
+
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white border-b border-gray-200 shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div>
-              <h1 className="text-xl font-bold text-gray-900">
-                WMS Cold Storage
-              </h1>
-              <p className="text-xs text-gray-500">
-                {user.email} • {user.role}
-              </p>
-            </div>
-            <button
-              onClick={handleLogout}
-              className="px-4 py-2 text-sm font-medium text-red-600 hover:text-red-700 hover:bg-red-50 rounded-md transition-colors"
-            >
-              Logout
-            </button>
-          </div>
+    <div className="min-h-screen bg-gray-50 flex">
+      {/* Sidebar */}
+      <aside className="w-64 bg-white border-r border-gray-200 min-h-screen">
+        <div className="p-6">
+          <h1 className="text-xl font-bold text-gray-900">
+            WMS Cold Storage
+          </h1>
+          <p className="text-xs text-gray-500 mt-1">
+            {user.email}
+          </p>
+          <p className="text-xs font-medium text-blue-600 mt-1">
+            {user.role}
+          </p>
         </div>
-      </header>
+
+        <nav className="px-4 pb-4">
+          <ul className="space-y-1">
+            {navItems.map((item) => {
+              // Exact match for Dashboard, prefix match for others
+              const isActive = item.label === "Dashboard"
+                ? pathname === item.href
+                : pathname === item.href || pathname.startsWith(item.href + '/');
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={`block px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                      isActive
+                        ? "bg-blue-50 text-blue-700"
+                        : "text-gray-700 hover:bg-gray-100"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="absolute bottom-0 w-64 p-4 border-t border-gray-200">
+          <button
+            onClick={handleLogout}
+            className="w-full px-4 py-2 text-sm font-medium text-red-600 hover:text-red-700 hover:bg-red-50 rounded-md transition-colors"
+          >
+            Logout
+          </button>
+        </div>
+      </aside>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {children}
-      </main>
+      <div className="flex-1 flex flex-col">
+        {/* Header */}
+        <header className="bg-white border-b border-gray-200 shadow-sm">
+          <div className="px-8 py-4">
+            <h2 className="text-lg font-semibold text-gray-900">
+              {navItems.find(item => pathname.startsWith(item.href))?.label || "Dashboard"}
+            </h2>
+          </div>
+        </header>
+
+        {/* Main Content */}
+        <main className="flex-1 p-8 overflow-auto">
+          {children}
+        </main>
+      </div>
     </div>
   );
 }
