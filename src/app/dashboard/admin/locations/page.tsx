@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { createLocationAction, getLocationsByWarehouseAction } from "@/actions/location.actions";
 import { runAutoPlanningAction } from "@/actions/autoPlanning.actions";
+import { getAllWarehouses } from "@/actions/warehouse.actions";
 
 interface Location {
   id: string;
@@ -16,15 +17,26 @@ interface Location {
   createdAt?: string;
 }
 
+interface Warehouse {
+  id: string;
+  name: string;
+}
+
 export default function LocationsPage() {
   const [locations, setLocations] = useState<Location[]>([]);
-  const [warehouseId, setWarehouseId] = useState("1");
+  const [warehouses, setWarehouses] = useState<Warehouse[]>([]);
+  const [warehouseId, setWarehouseId] = useState("");
   const [code, setCode] = useState("");
   const [message, setMessage] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isLoadingList, setIsLoadingList] = useState(true);
 
   const loadLocations = useCallback(async () => {
+    if (!warehouseId) {
+      setLocations([]);
+      setIsLoadingList(false);
+      return;
+    }
     setIsLoadingList(true);
     const result = await getLocationsByWarehouseAction(warehouseId);
     if (result.success && result.data) {
@@ -32,6 +44,21 @@ export default function LocationsPage() {
     }
     setIsLoadingList(false);
   }, [warehouseId]);
+
+  useEffect(() => {
+    // Load warehouses on mount
+    async function fetchWarehouses() {
+      const result = await getAllWarehouses();
+      if (result.success && result.data) {
+        setWarehouses(result.data as Warehouse[]);
+        // Set first warehouse as default if available
+        if (result.data.length > 0) {
+          setWarehouseId(result.data[0].id);
+        }
+      }
+    }
+    fetchWarehouses();
+  }, []);
 
   useEffect(() => {
     loadLocations();
@@ -80,10 +107,30 @@ export default function LocationsPage() {
       <div className="max-w-6xl mx-auto space-y-6">
         {/* Header */}
         <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-semibold text-gray-900">Location Management</h1>
+          <div>
+            <h1 className="text-2xl font-semibold text-gray-900 mb-2">Location Management</h1>
+            <div className="flex items-center gap-2">
+              <label htmlFor="warehouseFilter" className="text-sm font-medium text-gray-700">
+                Filter by Warehouse:
+              </label>
+              <select
+                id="warehouseFilter"
+                value={warehouseId}
+                onChange={(e) => setWarehouseId(e.target.value)}
+                className="bg-white border border-gray-300 rounded-md px-3 py-1.5 text-sm text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:outline-none"
+              >
+                <option value="">All Warehouses</option>
+                {warehouses.map((warehouse) => (
+                  <option key={warehouse.id} value={warehouse.id}>
+                    {warehouse.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
           <button
             onClick={handleRunAutoPlanning}
-            disabled={isLoading}
+            disabled={isLoading || !warehouseId}
             className="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition-colors disabled:bg-gray-400"
           >
             {isLoading ? "Running..." : "Run Auto-Planning"}
@@ -119,23 +166,29 @@ export default function LocationsPage() {
                 onChange={(e) => setCode(e.target.value)}
                 placeholder="e.g., A1, B2, C3"
                 required
-                className="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:outline-none"
               />
             </div>
 
             <div>
               <label htmlFor="warehouseId" className="block text-sm font-medium text-gray-700 mb-2">
-                Warehouse ID
+                Warehouse
               </label>
-              <input
+              <select
                 id="warehouseId"
                 name="warehouseId"
-                type="text"
                 value={warehouseId}
                 onChange={(e) => setWarehouseId(e.target.value)}
                 required
-                className="w-full border border-gray-300 rounded-md px-3 py-2 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-              />
+                className="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:outline-none"
+              >
+                <option value="" disabled>Select a warehouse</option>
+                {warehouses.map((warehouse) => (
+                  <option key={warehouse.id} value={warehouse.id}>
+                    {warehouse.name}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <button

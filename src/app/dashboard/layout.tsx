@@ -61,6 +61,10 @@ export default function DashboardLayout({
           label: "Warehouses",
           href: "/dashboard/admin/warehouses",
         },
+        {
+          label: "Locations",
+          href: "/dashboard/admin/locations",
+        },
       ];
     }
 

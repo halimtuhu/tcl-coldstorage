@@ -185,7 +185,16 @@ When creating or updating UI components, always apply these light theme patterns
    - Hover: `hover:bg-gray-50 transition-colors`
 
 4. **Forms**:
-   - Input: `border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent`
+   - Input (Complete): `w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-gray-900 placeholder:text-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:outline-none`
+   - Input breakdown:
+     - Base: `w-full bg-white border border-gray-300 rounded-md px-3 py-2`
+     - Text: `text-gray-900 placeholder:text-gray-400`
+     - Focus: `focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:outline-none`
+   - Select (Complete): `w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:outline-none`
+   - Select breakdown:
+     - Base: `w-full bg-white border border-gray-300 rounded-md px-3 py-2`
+     - Text: `text-gray-900`
+     - Focus: `focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:outline-none`
    - Label: `text-sm font-medium text-gray-700 mb-2`
    - Spacing: Use `space-y-6` for form fields
 
