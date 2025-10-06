@@ -48,38 +48,48 @@ export default function DashboardLayout({
   }
 
   // Navigation items based on role
-  const navItems = [
-    {
-      label: "Dashboard",
-      href: `/dashboard/${user.role.toLowerCase()}`,
-      roles: ["ADMIN", "MANAGER", "VIEWER"]
-    },
-    {
-      label: "Warehouses",
-      href: "/dashboard/admin/warehouses",
-      roles: ["ADMIN", "MANAGER"]
-    },
-    {
-      label: "Products",
-      href: "/dashboard/admin/products",
-      roles: ["ADMIN", "MANAGER", "VIEWER"]
-    },
-    {
-      label: "Receiving",
-      href: "/dashboard/admin/receiving",
-      roles: ["ADMIN", "MANAGER"]
-    },
-    {
-      label: "Put-Away",
-      href: "/dashboard/admin/putaway",
-      roles: ["ADMIN", "MANAGER"]
-    },
-    {
-      label: "Stock Taking",
-      href: "/dashboard/admin/stock-taking",
-      roles: ["ADMIN", "MANAGER", "VIEWER"]
-    },
-  ].filter(item => item.roles.includes(user.role));
+  const getNavItems = () => {
+    const role = user.role;
+
+    if (role === "ADMIN") {
+      return [
+        {
+          label: "Dashboard",
+          href: "/dashboard/admin",
+        },
+        {
+          label: "Warehouses",
+          href: "/dashboard/admin/warehouses",
+        },
+      ];
+    }
+
+    if (role === "MANAGER") {
+      return [
+        {
+          label: "Dashboard",
+          href: "/dashboard/manager",
+        },
+        {
+          label: "Receiving",
+          href: "/dashboard/manager/receiving",
+        },
+      ];
+    }
+
+    if (role === "VIEWER") {
+      return [
+        {
+          label: "Dashboard",
+          href: "/dashboard/viewer",
+        },
+      ];
+    }
+
+    return [];
+  };
+
+  const navItems = getNavItems();
 
   return (
     <div className="min-h-screen bg-gray-50 flex">

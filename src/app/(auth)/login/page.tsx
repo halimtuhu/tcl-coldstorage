@@ -67,7 +67,7 @@ export default function LoginPage() {
               type="email"
               required
               placeholder="admin@wms.local"
-              className="w-full border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 bg-white placeholder-gray-400"
+              className="w-full border border-gray-300 rounded-md p-3 text-gray-900 bg-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
             />
           </div>
           <div>
@@ -83,7 +83,7 @@ export default function LoginPage() {
               type="password"
               required
               placeholder="******"
-              className="w-full border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900 bg-white placeholder-gray-400"
+              className="w-full border border-gray-300 rounded-md p-3 text-gray-900 bg-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
             />
           </div>
           <button

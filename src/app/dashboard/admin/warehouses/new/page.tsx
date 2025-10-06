@@ -44,7 +44,7 @@ export default function AddWarehousePage() {
               type="text"
               required
               placeholder="Enter warehouse name"
-              className="w-full px-4 py-2 text-gray-700 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              className="w-full border border-gray-300 rounded-md p-3 text-gray-900 bg-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
             />
           </div>
 
