@@ -65,6 +65,26 @@ export default function DashboardLayout({
           label: "Locations",
           href: "/dashboard/admin/locations",
         },
+        {
+          label: "Products",
+          href: "/dashboard/admin/products",
+        },
+        {
+          label: "Receiving",
+          href: "/dashboard/manager/receiving",
+        },
+        {
+          label: "Put Away",
+          href: "/dashboard/manager/put-away",
+        },
+        {
+          label: "Stock",
+          href: "/dashboard/admin/stock",
+        },
+        {
+          label: "Users",
+          href: "/dashboard/admin/users",
+        },
       ];
     }
 
@@ -78,6 +98,14 @@ export default function DashboardLayout({
           label: "Receiving",
           href: "/dashboard/manager/receiving",
         },
+        {
+          label: "Put Away",
+          href: "/dashboard/manager/put-away",
+        },
+        {
+          label: "Stock",
+          href: "/dashboard/manager/stock",
+        },
       ];
     }
 
@@ -86,6 +114,10 @@ export default function DashboardLayout({
         {
           label: "Dashboard",
           href: "/dashboard/viewer",
+        },
+        {
+          label: "Stock",
+          href: "/dashboard/viewer/stock",
         },
       ];
     }

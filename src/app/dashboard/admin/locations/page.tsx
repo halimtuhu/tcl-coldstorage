@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { createLocationAction, getLocationsByWarehouseAction } from "@/actions/location.actions";
+import { createLocationAction, getLocationsByWarehouseAction, updateLocationStatusAction } from "@/actions/location.actions";
 import { runAutoPlanningAction } from "@/actions/autoPlanning.actions";
 import { getAllWarehouses } from "@/actions/warehouse.actions";
 
@@ -92,6 +92,23 @@ export default function LocationsPage() {
     setMessage("");
 
     const result = await runAutoPlanningAction(warehouseId);
+
+    if (result.success) {
+      setMessage(result.message);
+      await loadLocations();
+    } else {
+      setMessage(result.message);
+    }
+
+    setIsLoading(false);
+  }
+
+  async function handleUpdateStatus(locationId: string, currentStatus: boolean) {
+    setIsLoading(true);
+    setMessage("");
+
+    const newStatus = !currentStatus;
+    const result = await updateLocationStatusAction(locationId, newStatus);
 
     if (result.success) {
       setMessage(result.message);
@@ -229,6 +246,9 @@ export default function LocationsPage() {
                     <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
                       Created At
                     </th>
+                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+                      Actions
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
@@ -253,6 +273,34 @@ export default function LocationsPage() {
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                         {location.createdAt ? new Date(location.createdAt).toLocaleDateString() : "-"}
+                      </td>
+                      <td className="px-6 py-4 whitespace-nowrap text-sm">
+                        {/* Can mark available only if occupied AND has product */}
+                        {location.isOccupied && location.product && (
+                          <button
+                            onClick={() => handleUpdateStatus(location.id, location.isOccupied)}
+                            disabled={isLoading}
+                            className="px-3 py-1 rounded-md text-xs font-medium transition-colors bg-green-600 text-white hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                          >
+                            Mark Available
+                          </button>
+                        )}
+
+                        {/* Can mark occupied only if available AND has product */}
+                        {!location.isOccupied && location.product && (
+                          <button
+                            onClick={() => handleUpdateStatus(location.id, location.isOccupied)}
+                            disabled={isLoading}
+                            className="px-3 py-1 rounded-md text-xs font-medium transition-colors bg-red-600 text-white hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                          >
+                            Mark Occupied
+                          </button>
+                        )}
+
+                        {/* Show info if no product */}
+                        {!location.product && (
+                          <span className="text-xs text-gray-400">No product</span>
+                        )}
                       </td>
                     </tr>
                   ))}

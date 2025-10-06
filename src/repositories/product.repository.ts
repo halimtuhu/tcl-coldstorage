@@ -5,7 +5,9 @@ export interface IProductRepository {
   create(input: CreateProductInput): Promise<ProductEntity>;
   findById(id: string): Promise<ProductEntity | null>;
   findByWarehouseId(warehouseId: string): Promise<ProductEntity[]>;
+  findStoredProducts(warehouseId: string): Promise<ProductEntity[]>;
   findOccupiedLocations(warehouseId: string): Promise<string[]>;
+  updateQuantity(id: string, newQuantity: number): Promise<ProductEntity>;
   update(id: string, input: UpdateProductInput): Promise<ProductEntity>;
   delete(id: string): Promise<void>;
 }
@@ -37,6 +39,23 @@ export class ProductRepository implements IProductRepository {
     });
   }
 
+  async findStoredProducts(warehouseId: string): Promise<ProductEntity[]> {
+    return await prisma.product.findMany({
+      where: {
+        warehouseId,
+        status: "STORED",
+      },
+      include: {
+        location: {
+          select: {
+            code: true,
+          },
+        },
+      },
+      orderBy: { expiredDate: "asc" }, // FIFO by expired date
+    });
+  }
+
   async findOccupiedLocations(warehouseId: string): Promise<string[]> {
     const products = await prisma.product.findMany({
       where: {
@@ -47,6 +66,13 @@ export class ProductRepository implements IProductRepository {
     });
 
     return products.map((p) => p.locationId).filter((loc): loc is string => loc !== null);
+  }
+
+  async updateQuantity(id: string, newQuantity: number): Promise<ProductEntity> {
+    return await prisma.product.update({
+      where: { id },
+      data: { quantity: newQuantity },
+    });
   }
 
   async update(id: string, input: UpdateProductInput): Promise<ProductEntity> {

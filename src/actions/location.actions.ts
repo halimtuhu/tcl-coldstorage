@@ -73,3 +73,21 @@ export async function getLocationByIdAction(id: string) {
     };
   }
 }
+
+export async function updateLocationStatusAction(id: string, isOccupied: boolean) {
+  try {
+    const location = await locationService.updateStatus(id, isOccupied);
+
+    return {
+      success: true,
+      message: `Location status updated to ${isOccupied ? "occupied" : "available"}`,
+      data: location,
+    };
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Failed to update location status";
+    return {
+      success: false,
+      message,
+    };
+  }
+}

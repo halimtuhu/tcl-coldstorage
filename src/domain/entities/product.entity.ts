@@ -1,3 +1,5 @@
+export type ProductStatus = "RECEIVED" | "PLANNED" | "STORED";
+
 export interface ProductEntity {
   id: string;
   warehouseId: string;
@@ -7,6 +9,7 @@ export interface ProductEntity {
   location?: {
     code: string;
   } | null;
+  status: ProductStatus;
   expiredDate: Date | null;
   createdAt: Date;
   updatedAt: Date;
@@ -23,5 +26,6 @@ export interface UpdateProductInput {
   name?: string;
   quantity?: number;
   locationId?: string | null;
+  status?: ProductStatus;
   expiredDate?: Date | null;
 }

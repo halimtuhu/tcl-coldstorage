@@ -16,6 +16,12 @@ enum Role {
   VIEWER
 }
 
+enum ProductStatus {
+  RECEIVED  // Baru diterima, belum ada lokasi
+  PLANNED   // Sudah dapat lokasi dari auto-planning
+  STORED    // Sudah dikonfirmasi disimpan (put-away)
+}
+
 model User {
   id        String   @id @default(cuid())
   email     String   @unique
@@ -35,18 +41,20 @@ model Warehouse {
 }
 
 model Product {
-  id          String     @id @default(cuid())
+  id          String        @id @default(cuid())
   warehouseId String
-  warehouse   Warehouse  @relation(fields: [warehouseId], references: [id], onDelete: Cascade)
+  warehouse   Warehouse     @relation(fields: [warehouseId], references: [id], onDelete: Cascade)
   name        String
-  quantity    Int        @default(0)
-  locationId  String?    @unique
-  location    Location?  @relation(fields: [locationId], references: [id])
+  quantity    Int           @default(0)
+  locationId  String?       @unique
+  location    Location?     @relation(fields: [locationId], references: [id])
+  status      ProductStatus @default(RECEIVED)
   expiredDate DateTime?
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
 
   @@index([warehouseId])
+  @@index([status])
 }
 
 model Location {

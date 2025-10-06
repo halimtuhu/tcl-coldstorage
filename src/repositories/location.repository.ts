@@ -8,6 +8,7 @@ export interface ILocationRepository {
   create(data: Location): Promise<Location>;
   findAllByWarehouse(warehouseId: string): Promise<Location[]>;
   findById(id: string): Promise<Location | null>;
+  findProductsByLocation(locationId: string): Promise<any[]>;
 }
 
 export const locationRepository: ILocationRepository = {
@@ -60,6 +61,12 @@ export const locationRepository: ILocationRepository = {
   findById: async (id: string) => {
     return prisma.location.findUnique({
       where: { id },
+    });
+  },
+
+  findProductsByLocation: async (locationId: string) => {
+    return prisma.product.findMany({
+      where: { locationId },
     });
   },
 };

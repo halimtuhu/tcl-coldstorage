@@ -21,12 +21,13 @@ export class ProductService {
       let locationMessage = "";
 
       if (assignedLocation && assignedLocation.id) {
-        // Auto-assign to available location
+        // Auto-assign to available location with status PLANNED
         const result = await prisma.$transaction(async (tx) => {
           const newProduct = await tx.product.create({
             data: {
               ...input,
               locationId: assignedLocation.id,
+              status: "PLANNED", // Set status to PLANNED when location assigned
             },
           });
           await tx.location.update({
@@ -36,9 +37,9 @@ export class ProductService {
           return newProduct;
         });
         product = result;
-        locationMessage = ` dan ditempatkan di lokasi ${assignedLocation.code}`;
+        locationMessage = ` dan dialokasikan ke lokasi ${assignedLocation.code} (menunggu put-away)`;
       } else {
-        // No location available - create without location
+        // No location available - create without location, status RECEIVED
         product = await this.productRepo.create(input);
         locationMessage = " (Belum masuk gudang - tidak ada lokasi tersedia)";
       }
