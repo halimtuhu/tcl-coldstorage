@@ -50,10 +50,11 @@ export default function LocationsPage() {
     async function fetchWarehouses() {
       const result = await getAllWarehouses();
       if (result.success && result.data) {
-        setWarehouses(result.data as Warehouse[]);
+        const warehouseList = result.data as Warehouse[];
+        setWarehouses(warehouseList);
         // Set first warehouse as default if available
-        if (result.data.length > 0) {
-          setWarehouseId(result.data[0].id);
+        if (warehouseList.length > 0) {
+          setWarehouseId(warehouseList[0].id);
         }
       }
     }

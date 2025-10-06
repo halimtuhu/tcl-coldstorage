@@ -27,6 +27,13 @@ export class ProductRepository implements IProductRepository {
     return await prisma.product.findMany({
       where: { warehouseId },
       orderBy: { createdAt: "asc" },
+      include: {
+        location: {
+          select: {
+            code: true,
+          },
+        },
+      },
     });
   }
 

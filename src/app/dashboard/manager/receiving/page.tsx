@@ -280,8 +280,16 @@ export default function ReceivingPage() {
                         ? new Date(p.expiredDate).toLocaleDateString("id-ID")
                         : "—"}
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-500">
-                      {p.locationId ?? "—"}
+                    <td className="px-4 py-3 text-sm">
+                      {p.location?.code ? (
+                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-700">
+                          {p.location.code}
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-700">
+                          Belum masuk gudang
+                        </span>
+                      )}
                     </td>
                   </tr>
                 ))

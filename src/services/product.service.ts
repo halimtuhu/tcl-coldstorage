@@ -3,6 +3,9 @@ import { CreateProductInput, UpdateProductInput } from "@/domain/entities/produc
 import { autoPlanLocation } from "@/usecases/autoPlanning.usecase";
 import { canPutaway, validatePutawayLocation } from "@/usecases/putaway.usecase";
 import { canTakeStock, calculateStockAfterTake } from "@/usecases/stockManagement.usecase";
+import { chooseFirstAvailableLocation } from "@/usecases/autoPlanning.usecase";
+import { locationRepository } from "@/repositories/location.repository";
+import { prisma } from "@/lib/prisma";
 import { ServiceResult } from "./warehouse.service";
 
 export class ProductService {
@@ -10,10 +13,39 @@ export class ProductService {
 
   async create(input: CreateProductInput): Promise<ServiceResult> {
     try {
-      const product = await this.productRepo.create(input);
+      // Check for available location
+      const availableLocations = await locationRepository.findAvailable(input.warehouseId);
+      const assignedLocation = chooseFirstAvailableLocation(availableLocations);
+
+      let product;
+      let locationMessage = "";
+
+      if (assignedLocation && assignedLocation.id) {
+        // Auto-assign to available location
+        const result = await prisma.$transaction(async (tx) => {
+          const newProduct = await tx.product.create({
+            data: {
+              ...input,
+              locationId: assignedLocation.id,
+            },
+          });
+          await tx.location.update({
+            where: { id: assignedLocation.id },
+            data: { isOccupied: true },
+          });
+          return newProduct;
+        });
+        product = result;
+        locationMessage = ` dan ditempatkan di lokasi ${assignedLocation.code}`;
+      } else {
+        // No location available - create without location
+        product = await this.productRepo.create(input);
+        locationMessage = " (Belum masuk gudang - tidak ada lokasi tersedia)";
+      }
+
       return {
         success: true,
-        message: "Produk berhasil ditambahkan (receiving)",
+        message: `Produk berhasil ditambahkan${locationMessage}`,
         data: product,
       };
     } catch (error) {

@@ -4,6 +4,9 @@ export interface ProductEntity {
   name: string;
   quantity: number;
   locationId: string | null;
+  location?: {
+    code: string;
+  } | null;
   expiredDate: Date | null;
   createdAt: Date;
   updatedAt: Date;
